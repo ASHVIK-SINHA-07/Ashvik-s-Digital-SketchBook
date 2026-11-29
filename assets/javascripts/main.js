@@ -4,6 +4,7 @@ document.addEventListener("DOMContentLoaded", function () {
     initNavigation();
     initScrollAnimations();
     initInteractions();
+    initScreenshotStacks();
 });
 
 
@@ -117,7 +118,58 @@ function initScrollAnimations() {
 }
 
 
-// 04. PREPARE AN EMAIL FROM THE CONTACT FORM
+// 04. OPEN SCREENSHOT STACKS ON HOVER OR WITH THE BUTTON
+
+function initScreenshotStacks() {
+    const hoverPreview = window.matchMedia("(min-width: 900px) and (any-hover: hover)");
+
+    for (const button of document.querySelectorAll(".screenshot-toggle")) {
+        const gallery = document.getElementById(button.getAttribute("aria-controls"));
+        const links = gallery.querySelectorAll("a");
+        let pinnedOpen = false;
+
+        function setOpen(open) {
+            gallery.classList.toggle("is-collapsed", !open);
+            gallery.setAttribute("aria-hidden", String(!open));
+            button.setAttribute("aria-expanded", String(open));
+            button.textContent = open ? "Hide screenshots" : "Show screenshots";
+
+            // Collapsed screenshots stay visible but their links leave the tab order.
+            for (const link of links) {
+                link.tabIndex = open ? 0 : -1;
+            }
+        }
+
+        button.hidden = false;
+        setOpen(false);
+
+        button.addEventListener("click", function () {
+            pinnedOpen = button.getAttribute("aria-expanded") === "false";
+            setOpen(pinnedOpen);
+        });
+
+        gallery.addEventListener("pointerover", function (event) {
+            if (hoverPreview.matches && event.pointerType === "mouse" && event.target.closest("figure")) {
+                setOpen(true);
+            }
+        });
+
+        gallery.addEventListener("pointerleave", function () {
+            if (!pinnedOpen && !gallery.contains(document.activeElement)) {
+                setOpen(false);
+            }
+        });
+
+        gallery.addEventListener("focusout", function (event) {
+            if (!pinnedOpen && !gallery.matches(":hover") && !gallery.contains(event.relatedTarget)) {
+                setOpen(false);
+            }
+        });
+    }
+}
+
+
+// 05. PREPARE AN EMAIL FROM THE CONTACT FORM
 
 function initInteractions() {
     const form = document.querySelector('.contact-form form[action="#"]');
