@@ -122,7 +122,6 @@ function initScrollAnimations() {
 function initInteractions() {
     const form = document.querySelector('.contact-form form[action="#"]');
 
-    // Some pages don't have a contact form.
     if (!form) {
         return;
     }

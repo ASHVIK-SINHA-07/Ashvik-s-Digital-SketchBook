@@ -243,10 +243,47 @@ nav a.active {
 }
 
 /* 06. showcase */
+.featured-project,
 #motion-design,
 #ai-dev,
 #photography {
     margin-bottom: var(--space-lg);
+}
+
+.project-links {
+    display: flex;
+    flex-wrap: wrap;
+    gap: var(--space-xs) var(--space-md);
+    padding: 0;
+    list-style: none;
+}
+
+.project-links a {
+    color: var(--color-accent);
+    text-decoration: underline;
+}
+
+.project-gallery {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(min(100%, 320px), 1fr));
+    gap: var(--space-md);
+    margin-top: var(--space-md);
+}
+
+.project-gallery figure {
+    margin: 0;
+}
+
+.project-gallery a {
+    display: block;
+}
+
+.project-gallery img,
+.featured-card.project-preview img {
+    display: block;
+    width: 100%;
+    height: auto;
+    border-radius: 6px;
 }
 
 .featured-grid {
