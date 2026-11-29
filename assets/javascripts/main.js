@@ -1,4 +1,4 @@
-// 01. START AFTER THE PAGE HAS LOADED
+// Start when the DOM is ready.
 
 document.addEventListener("DOMContentLoaded", function () {
     initNavigation();
@@ -7,12 +7,12 @@ document.addEventListener("DOMContentLoaded", function () {
 });
 
 
-// 02. HIGHLIGHT THE CURRENT PAGE IN THE NAVIGATION
+// Highlight the current page.
 
 function initNavigation() {
     let currentPage = window.location.pathname;
 
-    // A folder URL opens index.html, so treat both URLs as the same page.
+    // Match folder URLs to index.html.
     if (currentPage.endsWith("/")) {
         currentPage = currentPage + "index.html";
     }
@@ -35,12 +35,12 @@ function initNavigation() {
 }
 
 
-// 03. ANIMATE CONTENT WHEN IT SCROLLS INTO VIEW
+// Animate on scroll.
 
 function initScrollAnimations() {
     const motionPreference = window.matchMedia("(prefers-reduced-motion: reduce)");
 
-    // Leave content visible if the user prefers less motion or animations aren't supported.
+    // Respect reduced motion and browser support.
     if (motionPreference.matches) {
         return;
     }
@@ -51,7 +51,6 @@ function initScrollAnimations() {
         return;
     }
 
-    // A Set keeps track of animations that are still running.
     const runningAnimations = new Set();
     const observer = new IntersectionObserver(animateVisibleElements, { threshold: 0.1 });
 
@@ -64,7 +63,7 @@ function initScrollAnimations() {
             }
 
             if (!motionPreference.matches) {
-                // Stagger elements that appear together, with a maximum delay of 195ms.
+                // Stagger simultaneous reveals.
                 const delay = Math.min(visibleIndex * 65, 195);
                 const animation = entry.target.animate(
                     [
@@ -89,7 +88,7 @@ function initScrollAnimations() {
                 animation.oncancel = removeFinishedAnimation;
             }
 
-            // Each element only animates once.
+            // Animate each element once.
             observer.unobserve(entry.target);
             visibleIndex = visibleIndex + 1;
         }
@@ -117,7 +116,7 @@ function initScrollAnimations() {
 }
 
 
-// 04. PREPARE AN EMAIL FROM THE CONTACT FORM
+// contact email.
 
 function initInteractions() {
     const form = document.querySelector('.contact-form form[action="#"]');
@@ -149,7 +148,7 @@ function initInteractions() {
         const email = emailInput.value.trim();
         const message = messageInput.value.trim();
 
-        // Required fields must contain more than just spaces.
+        // Reject whitespace-only entries.
         if (name === "") {
             nameInput.setCustomValidity("Please enter more than spaces.");
         } else {
@@ -166,14 +165,13 @@ function initInteractions() {
             return;
         }
 
-        // Encode the text so spaces, line breaks, and special characters work in the link.
+        // Encode the email draft.
         const subject = encodeURIComponent("Digital Desk — Message from " + name);
         const body = encodeURIComponent("Name: " + name + "\nEmail: " + email + "\n\n" + message);
         const emailLink = document.createElement("a");
         emailLink.href = "mailto:ashviksinha.dev@gmail.com?subject=" + subject + "&body=" + body;
         emailLink.textContent = "Open your email app to send this message.";
 
-        // The form has no backend, so the visitor sends the message from their email app.
         feedback.replaceChildren("This form cannot send messages directly. ", emailLink);
     }
 
