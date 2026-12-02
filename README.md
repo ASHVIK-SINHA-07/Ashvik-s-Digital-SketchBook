@@ -24,54 +24,14 @@ The long-term goal is to create an interactive, visually engaging and responsive
 
 ## ✦ Core Sections
 
-The website is planned around five main sections.
+- **The Desk** introduces the site, features Track-It, and links to the Showcase and Log. [Homepage](index.html)
+- **Showcase** presents software projects and previews upcoming creative work. Track-It is featured with the status **MVP complete — pre-release**, four full-size screenshots, and a repository link. [Showcase](showcase.html#track-it) · [Track-It project notes](assets/documents/Track-It.md)
+- **The Log** links to my full-stack development journal on Hashnode. [Log](log.html)
+- **About** introduces my background and interests, lists my skills, and includes a contact form that prepares a draft in the visitor's email app. [About](about.html)
 
-### 1. The Desk — Homepage
-The main entry point to my digital workspace.
+## ✦ Run Locally
 
-Planned features:
-- Personal introduction and current focus.
-- Selected projects and creative work.
-- Currently exploring section.
-- Recent journal entries.
-- Links to professional profiles and contact information.
-
-### 2. Showcase — Projects & Creations
-A collection of things I've built and experimented with.
-
-Planned categories:
-- Frontend and web development projects.
-- Full-stack applications.
-- AI and technology experiments.
-- Motion design and visual compositions.
-- Creative coding experiments.
-
-Each project will include its purpose, technologies, development process, screenshots and relevant links.
-
-### 3. Sketchbook — Creative Experiments
-A space for visual exploration and experimentation.
-
-This section will document:
-- UI/UX explorations.
-- CSS animations and interactions.
-- Motion design experiments.
-- Posters and visual compositions.
-- Creative coding and interactive elements.
-
-### 4. Journal — Learning in Public
-A personal development log documenting my journey.
-
-It will include:
-- Technical concepts I've learned.
-- Project development updates.
-- Challenges and mistakes.
-- Weekly reflections.
-- Interesting discoveries and ideas.
-
-### 5. About — The Person Behind the Desk
-A little introduction to who I am, what interests me and what I'm working towards.
-
-It will include my background, technical skills, creative interests, resume and contact information.
+Open `index.html` in a browser to explore the site. It uses plain HTML, CSS, and JavaScript and runs without a build step.
 
 ---
 
@@ -92,7 +52,7 @@ I want the interface to feel personal, rather than looking like a generic portfo
 
 ## ✦ Technology Stack
 
-The project will initially remain lightweight and browser-native.
+The project uses a lightweight, browser-native stack.
 
 | Technology | Purpose |
 |---|---|
@@ -101,7 +61,7 @@ The project will initially remain lightweight and browser-native.
 | JavaScript | Interactions and dynamic functionality |
 | Figma | UI/UX design, wireframes and prototyping |
 | Git & GitHub | Version control and collaboration |
-| GitHub Pages | Static website deployment |
+| GitHub Pages | Static hosting option |
 
 Additional technologies may be introduced as the project evolves.
 
@@ -110,30 +70,31 @@ Additional technologies may be introduced as the project evolves.
 This project is being developed incrementally. The following roadmap represents my intended direction.
 
 ### Phase 1 — Foundation & Design
-- [✅] Audit and organize the existing codebase.
-- [✅] Establish a consistent design system.
+- [x] Audit and organize the existing codebase.
+- [x] Establish a consistent design system.
 - [ ] Create wireframes and high-fidelity UI designs in Figma.
 - [ ] Finalize typography, colors and spacing.
 - [ ] Design desktop and mobile layouts.
 
 ### Phase 2 — Core Website Development
+- [x] Build the Home, Showcase, Log, and About pages with shared navigation.
+- [x] Feature Track-It on the homepage and add its screenshot gallery to the Showcase.
+- [x] Add the contact form and email draft.
 - [ ] Redesign the homepage.
-- [ ] Improve project showcase layouts.
+- [ ] Refine the Showcase layout and test the hover-stack gallery on `experiment/screenshot-stack`.
 - [ ] Develop the creative sketchbook section.
 - [ ] Improve the development journal.
 - [ ] Refine the About and Contact sections.
-- [ ] Ensure consistent navigation across pages.
 
 ### Phase 3 — Interaction & Motion
-- [ ] Implement smooth CSS transitions.
-- [ ] Develop interactive hover effects.
-- [ ] Experiment with scroll-triggered animations.
+- [x] Add CSS transitions and hover effects.
+- [x] Highlight the active navigation link and mark it with `aria-current`.
+- [x] Add scroll-triggered animations and respect reduced-motion preferences.
 - [ ] Explore page transitions and micro-interactions.
-- [ ] Implement accessibility and reduced-motion support.
 - [ ] Optimize animation performance.
 
 ### Phase 4 — Responsiveness & Optimization
-- [ ] Improve mobile and tablet experiences.
+- [x] Add responsive layouts for tablets and phones at 768px and 480px.
 - [ ] Optimize images and assets.
 - [ ] Improve accessibility.
 - [ ] Test across different browsers.
@@ -152,11 +113,7 @@ This project is being developed incrementally. The following roadmap represents 
 
 **Status:** Actively evolving.
 
-The project already has an initial multi-page HTML, CSS and JavaScript foundation. I'm currently working on redesigning the experience, improving the existing implementation and establishing a more consistent visual identity.
-
-The next major milestone is completing the UI/UX design in Figma before implementing the redesigned experience.
-
-Some roadmap items are planned features and are not necessarily implemented yet.
+The four-page portfolio is available on `main`. My next milestone is to refine the Showcase design and add screenshots and write-ups for more projects.
 
 ---
 
@@ -191,4 +148,4 @@ The Digital Desk will continue to evolve as I learn, experiment and create new t
 
 *Created and maintained by Ashvik Sinha.*
 
-[GitHub](https://github.com/ASHVIK-SINHA-07) · [LinkedIn](https://www.linkedin.com/ashvik-sinha) · [Twitter / X](https://x.com/ashvikhere)
+[GitHub](https://github.com/ASHVIK-SINHA-07) · [LinkedIn](https://www.linkedin.com/in/ashvik-sinha/) · [Twitter / X](https://x.com/ashvikhere)
