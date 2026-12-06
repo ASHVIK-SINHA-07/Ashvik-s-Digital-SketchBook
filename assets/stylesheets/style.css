@@ -250,6 +250,31 @@ nav a.active {
     margin-bottom: var(--space-lg);
 }
 
+.showcase-page .page-hero {
+    padding-bottom: var(--space-md);
+}
+
+#container > .featured-project {
+    margin-top: var(--space-md);
+    display: grid;
+    align-items: center;
+    gap: var(--space-md);
+}
+
+.project-summary {
+    display: grid;
+    gap: var(--space-xs);
+    max-width: 64ch;
+}
+
+#container .project-summary h2 {
+    margin-bottom: 0;
+}
+
+.project-summary > p {
+    line-height: 1.6;
+}
+
 .project-links {
     display: flex;
     flex-wrap: wrap;
@@ -264,18 +289,26 @@ nav a.active {
 }
 
 .project-gallery {
+    --gallery-gap: var(--space-sm);
     display: grid;
-    grid-template-columns: repeat(auto-fit, minmax(min(100%, 320px), 1fr));
-    gap: var(--space-md);
-    margin-top: var(--space-md);
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: var(--gallery-gap);
 }
 
 .project-gallery figure {
     margin: 0;
+    min-width: 0;
 }
 
 .project-gallery a {
     display: block;
+}
+
+.project-gallery img {
+    aspect-ratio: 16 / 9;
+    object-fit: contain;
+    background: #111312;
+    border: 1px solid var(--color-muted);
 }
 
 .project-gallery img,
@@ -284,6 +317,64 @@ nav a.active {
     width: 100%;
     height: auto;
     border-radius: 6px;
+}
+
+.project-gallery figure:nth-child(1) {
+    --stack-offset: 0px;
+    --stack-angle: 0deg;
+    z-index: 4;
+}
+
+.project-gallery figure:nth-child(2) {
+    --stack-offset: 24px;
+    --stack-angle: 8deg;
+    z-index: 3;
+}
+
+.project-gallery figure:nth-child(3) {
+    --stack-offset: -24px;
+    --stack-angle: -8deg;
+    z-index: 2;
+}
+
+.project-gallery figure:nth-child(4) {
+    --stack-offset: 12px;
+    --stack-angle: 14deg;
+    z-index: 1;
+}
+
+@media (min-width: 900px) {
+    #container > .featured-project {
+        grid-template-columns: minmax(0, 5fr) minmax(0, 6fr);
+        gap: var(--space-lg);
+    }
+}
+
+@media (min-width: 900px) and (hover: hover) and (pointer: fine) {
+    .project-gallery figure {
+        --half-cell: calc(50% + var(--gallery-gap) / 2);
+        --stack-x: var(--half-cell);
+        --stack-y: var(--half-cell);
+        transition: transform var(--motion-slow) var(--motion-ease);
+    }
+
+    .project-gallery figure:nth-child(even) {
+        --stack-x: calc(-1 * var(--half-cell));
+    }
+
+    .project-gallery figure:nth-child(n + 3) {
+        --stack-y: calc(-1 * var(--half-cell));
+    }
+
+    /* Gather the four screenshots at the center of the gallery. */
+    .project-gallery:not(:hover):not(:focus-within) figure {
+        transform: translate(calc(var(--stack-x) + var(--stack-offset)), var(--stack-y))
+            rotate(var(--stack-angle)) scale(1.15);
+    }
+
+    .project-gallery:not(:hover):not(:focus-within) figcaption {
+        visibility: hidden;
+    }
 }
 
 .featured-grid {
@@ -605,11 +696,6 @@ nav a:focus-visible::after,
 
     nav {
         justify-content: center;
-    }
-
-    .project-gallery {
-        grid-template-columns: repeat(2, minmax(0, 1fr));
-        gap: var(--space-sm);
     }
 
     .skills-grid {

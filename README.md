@@ -25,7 +25,7 @@ The long-term goal is to create an interactive, visually engaging and responsive
 ## ✦ Core Sections
 
 - **The Desk** introduces the site, features Track-It, and links to the Showcase and Log. [Homepage](index.html)
-- **Showcase** presents software projects and previews upcoming creative work. Track-It is featured with the status **MVP complete — pre-release**, four full-size screenshots, and a repository link. [Showcase](showcase.html#track-it) · [Track-It project notes](assets/documents/Track-It.md)
+- **Showcase** presents software projects and previews upcoming creative work. Track-It is featured with the status **MVP complete — pre-release** and a stack of four screenshots that fans out on hover or keyboard focus on desktop. Touchscreens show the screenshots directly. [Showcase](showcase.html#track-it) · [Track-It project notes](assets/documents/Track-It.md)
 - **The Log** links to my full-stack development journal on Hashnode. [Log](log.html)
 - **About** introduces my background and interests, lists my skills, and includes a contact form that prepares a draft in the visitor's email app. [About](about.html)
 
@@ -81,7 +81,7 @@ This project is being developed incrementally. The following roadmap represents 
 - [x] Feature Track-It on the homepage and add its screenshot gallery to the Showcase.
 - [x] Add the contact form and email draft.
 - [ ] Redesign the homepage.
-- [ ] Refine the Showcase layout and test the hover-stack gallery on `experiment/screenshot-stack`.
+- [x] Add the Track-It screenshot stack and side-by-side desktop layout.
 - [ ] Develop the creative sketchbook section.
 - [ ] Improve the development journal.
 - [ ] Refine the About and Contact sections.
