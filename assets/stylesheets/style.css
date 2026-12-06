@@ -263,20 +263,22 @@ nav a.active {
     text-decoration: underline;
 }
 
-.screenshot-toggle {
-    margin-top: var(--space-sm);
-    padding: var(--space-xs) var(--space-sm);
-    border: 1px solid var(--color-muted);
-    border-radius: 8px;
-    background: transparent;
-    color: var(--color-text);
-    font: inherit;
-    cursor: pointer;
+.featured-project > p {
+    max-width: 64ch;
 }
 
-.screenshot-toggle:focus-visible {
-    outline: 2px dashed var(--color-text);
-    outline-offset: 4px;
+@media (min-width: 1150px) {
+    #container.showcase-page {
+        max-width: none;
+    }
+
+    .showcase-page > section {
+        max-width: calc(1150px - 2 * var(--space-lg));
+    }
+
+    .showcase-page > section:not(.featured-project) {
+        margin-inline: auto;
+    }
 }
 
 .project-gallery {
@@ -336,52 +338,40 @@ nav a.active {
     z-index: 1;
 }
 
-.project-gallery.is-collapsed figure {
-    grid-area: 1 / 1 / 2 / -1;
-    justify-self: center;
-    width: min(78%, 320px);
-    transform: translateX(var(--stack-offset)) rotate(var(--stack-angle));
-}
-
-.project-gallery.is-collapsed a {
-    pointer-events: none;
-}
-
-.project-gallery.is-collapsed figcaption {
-    visibility: hidden;
-}
-
 @media (min-width: 900px) {
     .project-gallery {
         grid-template-columns: repeat(4, minmax(0, 1fr));
     }
+}
 
+@media (min-width: 900px) and (hover: hover) and (pointer: fine) {
     .project-gallery figure {
         transition: transform var(--motion-slow) var(--motion-ease);
     }
 
     .project-gallery figure:nth-child(1) {
-        --stack-position: calc(150% + var(--gallery-gap) * 1.5);
+        --stack-position: 0px;
     }
 
     .project-gallery figure:nth-child(2) {
-        --stack-position: calc(50% + var(--gallery-gap) / 2);
+        --stack-position: calc(-100% - var(--gallery-gap));
     }
 
     .project-gallery figure:nth-child(3) {
-        --stack-position: calc(-50% - var(--gallery-gap) / 2);
+        --stack-position: calc(-200% - var(--gallery-gap) * 2);
     }
 
     .project-gallery figure:nth-child(4) {
-        --stack-position: calc(-150% - var(--gallery-gap) * 1.5);
+        --stack-position: calc(-300% - var(--gallery-gap) * 3);
     }
 
-    /* Move each screenshot from its own grid column to the center of the same row. */
-    .project-gallery.is-collapsed figure {
-        grid-area: auto;
-        justify-self: stretch;
-        width: auto;
+    /* Stack the screenshots over the first column until hover or keyboard focus. */
+    .project-gallery:not(:hover):not(:focus-within) figure {
         transform: translateX(calc(var(--stack-position) + var(--stack-offset))) rotate(var(--stack-angle));
+    }
+
+    .project-gallery:not(:hover):not(:focus-within) figcaption {
+        visibility: hidden;
     }
 }
 
