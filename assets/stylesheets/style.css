@@ -250,6 +250,31 @@ nav a.active {
     margin-bottom: var(--space-lg);
 }
 
+.showcase-page .page-hero {
+    padding-bottom: var(--space-md);
+}
+
+#container > .featured-project {
+    margin-top: var(--space-md);
+    display: grid;
+    align-items: center;
+    gap: var(--space-md);
+}
+
+.project-summary {
+    display: grid;
+    gap: var(--space-xs);
+    max-width: 64ch;
+}
+
+#container .project-summary h2 {
+    margin-bottom: 0;
+}
+
+.project-summary > p {
+    line-height: 1.6;
+}
+
 .project-links {
     display: flex;
     flex-wrap: wrap;
@@ -263,31 +288,11 @@ nav a.active {
     text-decoration: underline;
 }
 
-.featured-project > p {
-    max-width: 64ch;
-}
-
-@media (min-width: 1150px) {
-    #container.showcase-page {
-        max-width: none;
-    }
-
-    .showcase-page > section {
-        max-width: calc(1150px - 2 * var(--space-lg));
-    }
-
-    .showcase-page > section:not(.featured-project) {
-        margin-inline: auto;
-    }
-}
-
 .project-gallery {
     --gallery-gap: var(--space-sm);
     display: grid;
     grid-template-columns: repeat(2, minmax(0, 1fr));
-    align-items: start;
     gap: var(--gallery-gap);
-    padding-block: var(--space-md);
 }
 
 .project-gallery figure {
@@ -339,35 +344,38 @@ nav a.active {
 }
 
 @media (min-width: 900px) {
+    #container > .featured-project {
+        grid-template-columns: minmax(0, 5fr) minmax(0, 6fr);
+        gap: var(--space-lg);
+    }
+}
+
+@media (max-width: 480px) {
     .project-gallery {
-        grid-template-columns: repeat(4, minmax(0, 1fr));
+        grid-template-columns: minmax(0, 1fr);
     }
 }
 
 @media (min-width: 900px) and (hover: hover) and (pointer: fine) {
     .project-gallery figure {
+        --half-cell: calc(50% + var(--gallery-gap) / 2);
+        --stack-x: var(--half-cell);
+        --stack-y: var(--half-cell);
         transition: transform var(--motion-slow) var(--motion-ease);
     }
 
-    .project-gallery figure:nth-child(1) {
-        --stack-position: 0px;
+    .project-gallery figure:nth-child(even) {
+        --stack-x: calc(-1 * var(--half-cell));
     }
 
-    .project-gallery figure:nth-child(2) {
-        --stack-position: calc(-100% - var(--gallery-gap));
+    .project-gallery figure:nth-child(n + 3) {
+        --stack-y: calc(-1 * var(--half-cell));
     }
 
-    .project-gallery figure:nth-child(3) {
-        --stack-position: calc(-200% - var(--gallery-gap) * 2);
-    }
-
-    .project-gallery figure:nth-child(4) {
-        --stack-position: calc(-300% - var(--gallery-gap) * 3);
-    }
-
-    /* Stack the screenshots over the first column until hover or keyboard focus. */
+    /* Gather the four screenshots at the center of the gallery. */
     .project-gallery:not(:hover):not(:focus-within) figure {
-        transform: translateX(calc(var(--stack-position) + var(--stack-offset))) rotate(var(--stack-angle));
+        transform: translate(calc(var(--stack-x) + var(--stack-offset)), var(--stack-y))
+            rotate(var(--stack-angle)) scale(1.15);
     }
 
     .project-gallery:not(:hover):not(:focus-within) figcaption {
