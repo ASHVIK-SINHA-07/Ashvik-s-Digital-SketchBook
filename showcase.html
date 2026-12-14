@@ -15,12 +15,13 @@
 </head>
 
 <body>
+    <a href="#main-content" class="skip-link visually-hidden">Skip to main content</a>
     <header>
         <div class="header-content">
             <div class="main-logo">
                 The Digital Desk
             </div>
-            <nav>
+            <nav aria-label="Primary">
                 <a href="index.html">Home</a>
                 <a href="showcase.html" class="active">Showcase</a>
                 <a href="log.html">Log</a>
@@ -31,7 +32,7 @@
     <main id="container" class="showcase-page">
         <section>
             <div class="page-hero hero-showcase">
-                <h1>Showcase</h1>
+                <h1 id="main-content" tabindex="-1">Showcase</h1>
                 <p>Things I've built, still building, or breaking on purpose.</p>
             </div>
         </section>
@@ -49,32 +50,37 @@
             </div>
             <div class="project-gallery">
                 <figure>
-                    <a href="assets/images/projects/Track-It/Track-it-Main-Dashboard.png">
+                    <a href="assets/images/projects/Track-It/Track-it-Main-Dashboard.png"
+                        aria-label="Open full-size Track-It overview screenshot">
                         <img src="assets/images/projects/Track-It/Track-it-Main-Dashboard.png"
-                            alt="Open full-size screenshot of the weekly overview" width="3420" height="1920">
+                            alt="Track-It weekly overview dashboard showing activity and growth areas" width="3420"
+                            height="1920">
                     </a>
                     <figcaption>Overview</figcaption>
                 </figure>
                 <figure>
-                    <a href="assets/images/projects/Track-It/Track-it-Main-Activity.png">
+                    <a href="assets/images/projects/Track-It/Track-it-Main-Activity.png"
+                        aria-label="Open full-size Track-It activity screenshot">
                         <img src="assets/images/projects/Track-It/Track-it-Main-Activity.png"
-                            alt="Open full-size screenshot of activity history and search filters" width="3384"
+                            alt="Track-It activity history log and search filters" width="3384"
                             height="1916" loading="lazy">
                     </a>
                     <figcaption>Activity</figcaption>
                 </figure>
                 <figure>
-                    <a href="assets/images/projects/Track-It/Track-it-Main-Gaols.png">
+                    <a href="assets/images/projects/Track-It/Track-it-Main-Gaols.png"
+                        aria-label="Open full-size Track-It goals screenshot">
                         <img src="assets/images/projects/Track-It/Track-it-Main-Gaols.png"
-                            alt="Open full-size screenshot of the goals screen before the first goal is created"
+                            alt="Track-It goals screen before the first goal is created"
                             width="3402" height="1928" loading="lazy">
                     </a>
                     <figcaption>Goals</figcaption>
                 </figure>
                 <figure>
-                    <a href="assets/images/projects/Track-It/Track-it-Main-Settings.png">
+                    <a href="assets/images/projects/Track-It/Track-it-Main-Settings.png"
+                        aria-label="Open full-size Track-It settings screenshot">
                         <img src="assets/images/projects/Track-It/Track-it-Main-Settings.png"
-                            alt="Open full-size screenshot of growth area management and backup settings" width="2956"
+                            alt="Track-It growth area management and backup settings" width="2956"
                             height="1912" loading="lazy">
                     </a>
                     <figcaption>Settings</figcaption>
@@ -85,7 +91,7 @@
             <h2>Motion Design</h2>
             <div class="featured-grid">
                 <article class="featured-card">
-                    <img alt="...">
+                    <img alt="" aria-hidden="true">
                     <h3>Coming Soon</h3>
                     <p>Motion design experiments I'm currently learning and building.</p>
                 </article>
@@ -97,21 +103,21 @@
             <!-- cards for ExpenseIQ, LeadFlow, ashvik-crm, etc. -->
             <div class="featured-grid">
                 <article class="featured-card">
-                    <img alt="ExpenseIQ desktop app dashboard">
+                    <img alt="" aria-hidden="true">
                     <h3>ExpenseIQ</h3>
                     <p>A Java Swing + MySQL desktop expense tracker with a dark, fintech-style UI — built as a semester
                         project, complete with documentation.</p>
                 </article>
 
                 <article class="featured-card">
-                    <img alt="LeadFlow CRM interface">
+                    <img alt="" aria-hidden="true">
                     <h3>LeadFlow</h3>
                     <p>A CRM built with React/Vite on the frontend and Express + TypeScript on the backend, with
                         authentication — deployed live on Render and Vercel.</p>
                 </article>
 
                 <article class="featured-card">
-                    <img alt="Construction CRM dashboard">
+                    <img alt="" aria-hidden="true">
                     <h3>Construction CRM</h3>
                     <p>A PostgreSQL-backed CRM built for the construction/real estate space over an 8-week build cycle.
                     </p>
@@ -124,7 +130,7 @@
             <!-- cards, or a placeholder note if nothing's ready -->
             <div class="featured-grid">
                 <article class="featured-card">
-                    <img alt="...">
+                    <img alt="" aria-hidden="true">
                     <h3>Coming Soon</h3>
                     <p>A collection of photographs and visual experiments I'll add over time.</p>
                 </article>
@@ -137,12 +143,12 @@
                 <p>Ashvik Sinha</p>
             </div>
             <div class="footer-links">
-                <a href="https://github.com/ASHVIK-SINHA-07/"><i class="fa-brands fa-github"></i>Github</a>
-                <a href="https://www.linkedin.com/in/ashvik-sinha/"><i class="fa-brands fa-linkedin"></i>LinkedIn</a>
-                <a href="https://x.com/ashvikhere"><i class="fa-brands fa-square-x-twitter"></i>X</a>
+                <a href="https://github.com/ASHVIK-SINHA-07/"><i class="fa-brands fa-github" aria-hidden="true"></i>Github</a>
+                <a href="https://www.linkedin.com/in/ashvik-sinha/"><i class="fa-brands fa-linkedin" aria-hidden="true"></i>LinkedIn</a>
+                <a href="https://x.com/ashvikhere"><i class="fa-brands fa-square-x-twitter" aria-hidden="true"></i>X</a>
                 <a href="https://ashviklearns.hashnode.dev/series/full-stack-journey"><i
-                        class="fa-brands fa-hashnode"></i>HashNode</a>
-                <a href="https://www.instagram.com/?hl=en"><i class="fa-brands fa-instagram"></i>Instagram</a>
+                        class="fa-brands fa-hashnode" aria-hidden="true"></i>HashNode</a>
+                <a href="https://www.instagram.com/?hl=en"><i class="fa-brands fa-instagram" aria-hidden="true"></i>Instagram</a>
             </div>
         </div>
 

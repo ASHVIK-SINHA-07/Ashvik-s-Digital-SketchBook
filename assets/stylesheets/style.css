@@ -4,7 +4,11 @@
     --color-bg: #F5EFE4;
     --color-text: #1E1B16;
     --color-accent: #D98E3E;
-    --color-muted: #8C7B6B;
+    --color-accent-text: #9B5812;
+    --color-muted: #66584B;
+    --color-border: #8C7B6B;
+    --color-error: #B3261E;
+    --color-error-bg: #FCE8E6;
 
     /* Fonts */
     --font-heading: "Playpen Sans", sans-serif;
@@ -56,7 +60,7 @@ ul {
 }
 
 header {
-    border-bottom: 1px solid var(--color-muted);
+    border-bottom: 1px solid var(--color-border);
 }
 
 .header-content {
@@ -69,7 +73,7 @@ header {
 }
 
 footer {
-    border-top: 1px solid var(--color-muted);
+    border-top: 1px solid var(--color-border);
     margin-top: 25px;
 }
 
@@ -104,7 +108,7 @@ footer {
 }
 
 .footer-links a:hover {
-    color: var(--color-accent);
+    color: var(--color-accent-text);
 }
 
 /* 03. Typography */
@@ -132,6 +136,10 @@ h3 {
     line-height: 1.6;
 }
 
+.page-hero p + p {
+    margin-top: var(--space-xs);
+}
+
 /* 04. Navigation */
 .main-logo {
     font-family: var(--font-heading);
@@ -152,13 +160,13 @@ nav a {
 }
 
 nav a:hover {
-    color: var(--color-accent);
+    color: var(--color-accent-text);
 }
 
 nav a.active {
-    color: var(--color-accent);
+    color: var(--color-accent-text);
     text-decoration-line: underline;
-    text-decoration-color: var(--color-accent);
+    text-decoration-color: var(--color-accent-text);
     text-underline-offset: 6px;
     text-decoration-style: wavy;
 }
@@ -166,7 +174,7 @@ nav a.active {
 /* 05. Homepage */
 #hero-section {
     padding: var(--space-lg) 0;
-    border-bottom: 1px dashed var(--color-muted);
+    border-bottom: 1px dashed var(--color-border);
 }
 
 #hero-section h1 {
@@ -175,7 +183,7 @@ nav a.active {
 }
 
 #hero-section h1 span {
-    color: var(--color-accent);
+    color: var(--color-accent-text);
 }
 
 #hero-section p {
@@ -187,14 +195,14 @@ nav a.active {
     display: inline-block;
     margin-top: var(--space-md);
     padding: var(--space-xs) var(--space-md);
-    border: 1px dashed var(--color-muted);
+    border: 1px dashed var(--color-border);
     border-radius: 20px;
     color: var(--color-muted);
     font-size: 0.9rem;
 }
 
 .hero-status span {
-    color: red;
+    color: var(--color-error);
     margin-right: var(--space-xs);
 }
 
@@ -231,15 +239,18 @@ nav a.active {
 }
 
 .quick-link a {
-    display: inline-block;
+    display: inline-flex;
+    align-items: center;
+    min-block-size: 24px;
     padding: var(--space-xs) var(--space-md);
-    border: 1px solid var(--color-accent);
+    border: 1px solid var(--color-accent-text);
     border-radius: 8px;
 }
 
 .quick-link a:hover {
     background-color: var(--color-accent);
-    color: var(--color-bg);
+    border-color: var(--color-accent-text);
+    color: var(--color-text);
 }
 
 /* 06. showcase */
@@ -284,7 +295,7 @@ nav a.active {
 }
 
 .project-links a {
-    color: var(--color-accent);
+    color: var(--color-accent-text);
     text-decoration: underline;
 }
 
@@ -308,7 +319,7 @@ nav a.active {
     aspect-ratio: 16 / 9;
     object-fit: contain;
     background: #111312;
-    border: 1px solid var(--color-muted);
+    border: 1px solid var(--color-border);
 }
 
 .project-gallery img,
@@ -385,7 +396,7 @@ nav a.active {
 
 .featured-card {
     padding: var(--space-md);
-    border: 1px solid var(--color-muted);
+    border: 1px solid var(--color-border);
     border-radius: 12px;
     display: flex;
     flex-direction: column;
@@ -393,7 +404,7 @@ nav a.active {
 
 .featured-card a {
     margin-top: auto;
-    color: var(--color-accent);
+    color: var(--color-accent-text);
     font-weight: 600;
 }
 
@@ -417,15 +428,18 @@ nav a.active {
 }
 
 .log-link a {
-    display: inline-block;
+    display: inline-flex;
+    align-items: center;
+    min-block-size: 24px;
     padding: var(--space-xs) var(--space-md);
-    border: 1px solid var(--color-accent);
+    border: 1px solid var(--color-accent-text);
     border-radius: 8px;
 }
 
 .log-link a:hover {
     background-color: var(--color-accent);
-    color: var(--color-bg);
+    border-color: var(--color-accent-text);
+    color: var(--color-text);
 }
 
 /* 08. About and contact */
@@ -437,7 +451,7 @@ nav a.active {
 
 .skill-list {
     padding: var(--space-md);
-    border: 1px solid var(--color-muted);
+    border: 1px solid var(--color-border);
     border-radius: 4px;
     background-color: rgba(255, 255, 255, 0.25);
 }
@@ -479,34 +493,63 @@ nav a.active {
 }
 
 .contact-form {
-    margin-top: var(--space-lg);
+    margin-top: var(--space-md);
     max-width: 600px;
 }
 
 .contact-form form {
     display: flex;
     flex-direction: column;
-    gap: var(--space-xs);
+    gap: var(--space-sm);
+}
+
+.contact-form .field {
+    display: flex;
+    flex-direction: column;
+    gap: 6px;
 }
 
 .contact-form label {
     font-weight: 600;
-    margin-top: var(--space-xs);
+}
+
+.contact-form .field-hint {
+    font-size: 0.9rem;
+    color: var(--color-muted);
+}
+
+.contact-form .error-msg {
+    display: none;
+    font-size: 0.9rem;
+    font-weight: 600;
+    color: var(--color-error);
+}
+
+.contact-form :is(:user-invalid, .user-invalid-fallback) ~ .error-msg,
+.contact-form .error-msg.is-visible {
+    display: block;
 }
 
 .contact-form input,
 .contact-form textarea {
     padding: var(--space-xs);
     font-family: var(--font-body);
-    border: 1px solid var(--color-muted);
+    color: var(--color-text);
+    border: 1px solid var(--color-border);
     border-radius: 6px;
     background-color: transparent;
 }
 
+.contact-form :is(input:not([type="submit"]), textarea):is(:user-invalid, .user-invalid-fallback) {
+    border-color: var(--color-error);
+    background-color: var(--color-error-bg);
+}
+
 .contact-form input[type="submit"] {
     width: fit-content;
+    min-block-size: 36px;
     padding: var(--space-xs) var(--space-md);
-    border: 1px solid var(--color-accent);
+    border: 1px solid var(--color-accent-text);
     border-radius: 8px;
     background-color: transparent;
     color: var(--color-text);
@@ -516,7 +559,17 @@ nav a.active {
 
 .contact-form input[type="submit"]:hover {
     background-color: var(--color-accent);
-    color: var(--color-bg);
+    color: var(--color-text);
+}
+
+.contact-form [role="status"] {
+    line-height: 1.6;
+}
+
+.contact-form [role="status"] a {
+    color: var(--color-accent-text);
+    text-decoration: underline;
+    font-weight: 600;
 }
 
 .contact-form textarea {
@@ -616,7 +669,8 @@ nav a:focus-visible::after,
 .log-link a:focus-visible,
 .contact-form input[type="submit"]:focus-visible {
     background-color: var(--color-accent);
-    color: var(--color-bg);
+    border-color: var(--color-accent-text);
+    color: var(--color-text);
     box-shadow: 0 4px 12px rgba(30, 27, 22, 0.12);
 }
 
@@ -768,18 +822,118 @@ nav a:focus-visible::after,
 }
 
 /* 12. Accessibility */
-a:focus-visible,
-.contact-form input[type="submit"]:focus-visible {
-    outline: 2px dashed var(--color-text);
-    outline-offset: 6px;
+.visually-hidden:where(:not(:focus-within, :active)) {
+    position: absolute !important;
+    clip-path: inset(50%) !important;
+    overflow: hidden !important;
+    width: 1px !important;
+    height: 1px !important;
+    margin: -1px !important;
+    padding: 0 !important;
+    border: 0 !important;
+    white-space: nowrap !important;
 }
 
-.contact-form input:focus,
-.contact-form textarea:focus {
+.skip-link:focus-visible {
+    position: fixed;
+    top: var(--space-sm);
+    left: var(--space-sm);
+    z-index: 1000;
+    padding: var(--space-xs) var(--space-sm);
+    border-radius: 6px;
+    background-color: var(--color-text);
+    color: var(--color-bg);
+    font-weight: 600;
+    outline: 3px solid var(--color-accent);
+    outline-offset: 2px;
+}
+
+[tabindex="-1"]:focus {
     outline: none;
-    border-color: var(--color-accent);
+}
+
+[tabindex="-1"]:focus-visible {
+    outline: 3px solid var(--color-accent-text);
+    outline-offset: 4px;
+    border-radius: 4px;
+}
+
+nav a,
+.footer-links a,
+.featured-card a,
+.project-links a {
+    min-block-size: 24px;
+    display: inline-flex;
+    align-items: center;
+}
+
+@media (pointer: coarse) {
+    nav a,
+    .footer-links a,
+    .featured-card a,
+    .project-links a,
+    .quick-link a,
+    .log-link a,
+    .contact-form input[type="submit"] {
+        min-block-size: 44px;
+    }
+}
+
+a:focus-visible,
+.contact-form input[type="submit"]:focus-visible {
+    outline: 3px dashed var(--color-text);
+    outline-offset: 4px;
+}
+
+.contact-form input:not([type="submit"]):focus-visible,
+.contact-form textarea:focus-visible {
+    outline: 3px solid var(--color-accent-text);
+    outline-offset: 2px;
+    border-color: var(--color-accent-text);
     background-color: rgba(255, 255, 255, 0.4);
-    box-shadow: 0 0 0 3px rgba(217, 142, 62, 0.18);
+}
+
+@media (forced-colors: active) {
+    header,
+    footer,
+    #hero-section,
+    .hero-status,
+    .featured-card,
+    .skill-list,
+    .quick-link a,
+    .log-link a,
+    .contact-form input,
+    .contact-form textarea,
+    .project-gallery img {
+        border-color: CanvasText;
+    }
+
+    nav a.active {
+        text-decoration-color: Highlight;
+    }
+
+    .quick-link a:hover,
+    .quick-link a:focus-visible,
+    .log-link a:hover,
+    .log-link a:focus-visible,
+    .contact-form input[type="submit"]:hover,
+    .contact-form input[type="submit"]:focus-visible {
+        background-color: Highlight;
+        color: HighlightText;
+        forced-color-adjust: none;
+    }
+
+    .skip-link:focus-visible {
+        background-color: Canvas;
+        color: CanvasText;
+        outline: 3px solid Highlight;
+    }
+
+    a:focus-visible,
+    .contact-form input:focus-visible,
+    .contact-form textarea:focus-visible {
+        outline: 3px solid Highlight;
+    }
 }
 
 @media (prefers-reduced-motion: reduce) {
@@ -806,7 +960,12 @@ a:focus-visible,
     .skill-list:hover::before,
     .skills-grid .skill-list:nth-child(1),
     .skills-grid .skill-list:nth-child(2),
-    .skills-grid .skill-list:nth-child(3) {
+    .skills-grid .skill-list:nth-child(3),
+    .project-gallery:not(:hover):not(:focus-within) figure {
         transform: none;
+    }
+
+    .project-gallery:not(:hover):not(:focus-within) figcaption {
+        visibility: visible;
     }
 }

@@ -15,12 +15,13 @@
 </head>
 
 <body>
+    <a href="#main-content" class="skip-link visually-hidden">Skip to main content</a>
     <header>
         <div class="header-content">
             <div class="main-logo">
                 The Digital Desk
             </div>
-            <nav>
+            <nav aria-label="Primary">
                 <a href="index.html">Home</a>
                 <a href="showcase.html">Showcase</a>
                 <a href="log.html" class="active">Log</a>
@@ -31,13 +32,13 @@
     <main id="container">
         <section>
             <div class="page-hero hero-log">
-                <h1>The Log</h1>
+                <h1 id="main-content" tabindex="-1">The Log</h1>
                 <p>This is where the day-by-day record lives — what I'm building, learning, and occasionally breaking,
                     written as it happens rather than cleaned up after the fact. Here's the latest</p>
             </div>
             <div class="log-link">
                 <a href="https://ashviklearns.hashnode.dev/series/full-stack-journey">Read the full log on Hashnode
-                    →</a>
+                    <span aria-hidden="true">→</span></a>
             </div>
         </section>
     </main>
@@ -47,12 +48,12 @@
                 <p>Ashvik Sinha</p>
             </div>
             <div class="footer-links">
-                <a href="https://github.com/ASHVIK-SINHA-07/"><i class="fa-brands fa-github"></i>Github</a>
-                <a href="https://www.linkedin.com/in/ashvik-sinha/"><i class="fa-brands fa-linkedin"></i>LinkedIn</a>
-                <a href="https://x.com/ashvikhere"><i class="fa-brands fa-square-x-twitter"></i>X</a>
+                <a href="https://github.com/ASHVIK-SINHA-07/"><i class="fa-brands fa-github" aria-hidden="true"></i>Github</a>
+                <a href="https://www.linkedin.com/in/ashvik-sinha/"><i class="fa-brands fa-linkedin" aria-hidden="true"></i>LinkedIn</a>
+                <a href="https://x.com/ashvikhere"><i class="fa-brands fa-square-x-twitter" aria-hidden="true"></i>X</a>
                 <a href="https://ashviklearns.hashnode.dev/series/full-stack-journey"><i
-                        class="fa-brands fa-hashnode"></i>HashNode</a>
-                <a href="https://www.instagram.com/?hl=en"><i class="fa-brands fa-instagram"></i>Instagram</a>
+                        class="fa-brands fa-hashnode" aria-hidden="true"></i>HashNode</a>
+                <a href="https://www.instagram.com/?hl=en"><i class="fa-brands fa-instagram" aria-hidden="true"></i>Instagram</a>
             </div>
         </div>
     </footer>

@@ -15,12 +15,13 @@
 </head>
 
 <body>
+    <a href="#main-content" class="skip-link visually-hidden">Skip to main content</a>
     <header>
         <div class="header-content">
             <div class="main-logo">
                 The Digital Desk
             </div>
-            <nav>
+            <nav aria-label="Primary">
                 <a href="index.html" class="active">Home</a>
                 <a href="showcase.html">Showcase</a>
                 <a href="log.html">Log</a>
@@ -30,14 +31,14 @@
     </header>
     <main id="container">
         <section id="hero-section" class="text-center">
-            <h1>The <span>Digital</span> Desk</h1>
-            <p>Ashvik's Digital Sketchbook -- a running log of what I build, break and learn 😉</p>
+            <h1 id="main-content" tabindex="-1">The <span>Digital</span> Desk</h1>
+            <p>Ashvik's Digital Sketchbook -- a running log of what I build, break and learn <span aria-hidden="true">😉</span></p>
             <div class="hero-status">
-                <span>●</span>
+                <span aria-hidden="true">●</span>
                 Currently building · learning · documenting
             </div>
             <div class="hero-note">
-                → still figuring things out
+                <span aria-hidden="true">→</span> still figuring things out
             </div>
         </section>
         <section id="about-site">
@@ -58,35 +59,35 @@
                     <h3>Track-It</h3>
                     <p><strong>MVP complete — pre-release</strong></p>
                     <p>A local-first tracker for logging completed work and connecting it to personal goals.</p>
-                    <a href="showcase.html#track-it">View Track-It →</a>
+                    <a href="showcase.html#track-it">View Track-It <span aria-hidden="true">→</span></a>
                 </article>
                 <article class="featured-card">
-                    <img alt="Web development image">
+                    <img alt="" aria-hidden="true">
                     <h3>Building for the Web</h3>
                     <p>Small websites, interfaces, and experiments as I learn full-stack development.</p>
-                    <a href="showcase.html">Explore →</a>
+                    <a href="showcase.html">Explore <span aria-hidden="true">→</span></a>
                 </article>
                 <article class="featured-card">
-                    <img alt="Experimental images">
+                    <img alt="" aria-hidden="true">
                     <h3>AI & Experiments</h3>
                     <p>Exploring how AI can turn small ideas into useful tools.</p>
-                    <a href="showcase.html">Explore →</a>
+                    <a href="showcase.html">Explore <span aria-hidden="true">→</span></a>
                 </article>
                 <article class="featured-card">
-                    <img alt="Creative work image">
+                    <img alt="" aria-hidden="true">
                     <h3>Creative Work</h3>
                     <p>Motion, Ui&Ux, photography, and whatever catches my curiosity.</p>
-                    <a href="showcase.html">Explore →</a>
+                    <a href="showcase.html">Explore <span aria-hidden="true">→</span></a>
                 </article>
             </div>
 
         </section>
         <section id="quick-links">
             <div class="quick-link">
-                <a href="showcase.html">Here's my Work ➡</a>
+                <a href="showcase.html">Here's my Work <span aria-hidden="true">➡</span></a>
             </div>
             <div class="quick-link">
-                <a href="log.html">Read the log ➡</a>
+                <a href="log.html">Read the log <span aria-hidden="true">➡</span></a>
             </div>
         </section>
     </main>
@@ -96,12 +97,12 @@
                 <p>Ashvik Sinha</p>
             </div>
             <div class="footer-links">
-                <a href="https://github.com/ASHVIK-SINHA-07/"><i class="fa-brands fa-github"></i>Github</a>
-                <a href="https://www.linkedin.com/in/ashvik-sinha/"><i class="fa-brands fa-linkedin"></i>LinkedIn</a>
-                <a href="https://x.com/ashvikhere"><i class="fa-brands fa-square-x-twitter"></i>X</a>
+                <a href="https://github.com/ASHVIK-SINHA-07/"><i class="fa-brands fa-github" aria-hidden="true"></i>Github</a>
+                <a href="https://www.linkedin.com/in/ashvik-sinha/"><i class="fa-brands fa-linkedin" aria-hidden="true"></i>LinkedIn</a>
+                <a href="https://x.com/ashvikhere"><i class="fa-brands fa-square-x-twitter" aria-hidden="true"></i>X</a>
                 <a href="https://ashviklearns.hashnode.dev/series/full-stack-journey"><i
-                        class="fa-brands fa-hashnode"></i>HashNode</a>
-                <a href="https://www.instagram.com/?hl=en"><i class="fa-brands fa-instagram"></i>Instagram</a>
+                        class="fa-brands fa-hashnode" aria-hidden="true"></i>HashNode</a>
+                <a href="https://www.instagram.com/?hl=en"><i class="fa-brands fa-instagram" aria-hidden="true"></i>Instagram</a>
             </div>
         </div>
 

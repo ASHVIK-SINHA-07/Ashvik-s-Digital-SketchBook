@@ -15,12 +15,13 @@
 </head>
 
 <body>
+    <a href="#main-content" class="skip-link visually-hidden">Skip to main content</a>
     <header>
         <div class="header-content">
             <div class="main-logo">
                 The Digital Desk
             </div>
-            <nav>
+            <nav aria-label="Primary">
                 <a href="index.html">Home</a>
                 <a href="showcase.html">Showcase</a>
                 <a href="log.html">Log</a>
@@ -31,16 +32,15 @@
     <main id="container">
         <section>
             <div class="page-hero hero-bio">
-                <h1>About</h1>
+                <h1 id="main-content" tabindex="-1">About</h1>
                 <p>Hey, I'm Ashvik! I'm a Computer Science student who enjoys building things, experimenting with ideas,
-                    and figuring out how stuff works.
-
-                    I'm into full-stack development, AI, UI/UX, and pretty much anything that brings technology and
-                    creativity together. Outside of coding, I enjoy motion design, photography, and exploring new ideas.
-
-                    I'm still learning, experimenting, and finding my own direction. This space is where I share what
+                    and figuring out how stuff works.</p>
+                <p>I'm into full-stack development, AI, UI/UX, and pretty much anything that brings technology and
+                    creativity together. Outside of coding, I enjoy motion design, photography, and exploring new ideas.</p>
+                <p>I'm still learning, experimenting, and finding my own direction. This space is where I share what
                     I'm building, what I'm learning, and everything in between.</p>
             </div>
+            <h2 class="visually-hidden">Skills</h2>
             <div class="skills-grid">
                 <div class="skill-list">
                     <h3>Technical Skills</h3>
@@ -73,15 +73,28 @@
 
         </section>
         <section>
+            <h2 id="contact-heading">Get in touch</h2>
             <div class="contact-form">
                 <form action="#" method="POST">
-                    <label for="username">Enter your name</label>
-                    <input type="text" placeholder="Enter your name" id="username" name="username" required>
-                    <label for="email">Enter your email address</label>
-                    <input type="email" placeholder="Enter your email" id="email" name="email" required>
-                    <label for="message">Your Message</label>
-                    <textarea placeholder="Your message" id="message" name="message" maxlength="500" minlength="15"
-                        wrap="hard" required></textarea>
+                    <div class="field">
+                        <label for="username">Enter your name</label>
+                        <input type="text" placeholder="Enter your name" id="username" name="username"
+                            autocomplete="name" data-error="username-error" required>
+                        <span id="username-error" class="error-msg"></span>
+                    </div>
+                    <div class="field">
+                        <label for="email">Enter your email address</label>
+                        <input type="email" placeholder="Enter your email" id="email" name="email"
+                            autocomplete="email" data-error="email-error" required>
+                        <span id="email-error" class="error-msg"></span>
+                    </div>
+                    <div class="field">
+                        <label for="message">Your Message</label>
+                        <span id="message-hint" class="field-hint">Please write between 15 and 500 characters.</span>
+                        <textarea placeholder="Your message" id="message" name="message" maxlength="500" minlength="15"
+                            wrap="hard" aria-describedby="message-hint" data-error="message-error" required></textarea>
+                        <span id="message-error" class="error-msg"></span>
+                    </div>
                     <input type="submit" value="Submit">
                 </form>
             </div>
@@ -93,12 +106,12 @@
                 <p>Ashvik Sinha</p>
             </div>
             <div class="footer-links">
-                <a href="https://github.com/ASHVIK-SINHA-07/"><i class="fa-brands fa-github"></i>Github</a>
-                <a href="https://www.linkedin.com/in/ashvik-sinha/"><i class="fa-brands fa-linkedin"></i>LinkedIn</a>
-                <a href="https://x.com/ashvikhere"><i class="fa-brands fa-square-x-twitter"></i>X</a>
+                <a href="https://github.com/ASHVIK-SINHA-07/"><i class="fa-brands fa-github" aria-hidden="true"></i>Github</a>
+                <a href="https://www.linkedin.com/in/ashvik-sinha/"><i class="fa-brands fa-linkedin" aria-hidden="true"></i>LinkedIn</a>
+                <a href="https://x.com/ashvikhere"><i class="fa-brands fa-square-x-twitter" aria-hidden="true"></i>X</a>
                 <a href="https://ashviklearns.hashnode.dev/series/full-stack-journey"><i
-                        class="fa-brands fa-hashnode"></i>HashNode</a>
-                <a href="https://www.instagram.com/?hl=en"><i class="fa-brands fa-instagram"></i>Instagram</a>
+                        class="fa-brands fa-hashnode" aria-hidden="true"></i>HashNode</a>
+                <a href="https://www.instagram.com/?hl=en"><i class="fa-brands fa-instagram" aria-hidden="true"></i>Instagram</a>
             </div>
         </div>
 
